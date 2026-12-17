@@ -1,129 +1,132 @@
-# NODE-MART Kiosk — JavaScript Testing Practice Ground
+# NODE-MART Kiosk — JavaScript Testing Project
 
-NODE-MART Kiosk adalah aplikasi kasir berbasis JavaScript yang dikembangkan sebagai media praktik dan pembelajaran **Software Testing** menggunakan [Vitest](https://vitest.dev).
+NODE-MART Kiosk is a JavaScript-based cashier application developed as a learning project for Software Testing. This project is designed to practice software testing concepts using **Vitest**, including unit testing, integration testing, parameterized testing, edge case testing, and mock testing.
 
-Project ini dirancang untuk mempraktikkan beberapa teknik pengujian perangkat lunak, seperti:
-
-- Unit Testing
-- Parametrized Testing
-- Edge and Boundary Testing
-- Mocking and Spying
-- Golden-output Testing
-- End-to-End Checkout Testing
+The application simulates a simple cashier system where users can view products, manage shopping carts, process payments, and generate receipts.
 
 ## Project Structure
 
 ```text
 systemtestingproject/
-├── src/                       # Source code aplikasi
-│   ├── products.js            # Product catalog dan barcode validation
-│   ├── cart.js                # Cart management dan quantity validation
-│   ├── pricing.js              # Coupon, discount, tax, dan pricing
-│   ├── payment.js              # Payment dan change calculation
-│   ├── terminal.js             # Card terminal dan retry mechanism
-│   ├── inventory.js            # Inventory dan stock management
-│   └── receipt.js              # Receipt formatting
-│
+├── src/
+│   ├── cart.js
+│   ├── errors.js
+│   ├── inventory.js
+│   ├── payment.js
+│   ├── pricing.js
+│   ├── products.js
+│   ├── receipt.js
+│   └── terminal.js
 ├── test/
-│   ├── fixtures.js             # Shared test factories
-│   ├── cart.demo.test.js       # Unit testing examples
-│   ├── pricing.param.test.js   # Parametrized testing examples
-│   ├── payment.edge.test.js    # Edge and boundary testing
-│   ├── receipt.demo.test.js    # Golden-output testing
-│   ├── terminal.mock.demo.test.js # Mocking and spying examples
-│   ├── inventory.bughunt.test.js   # Inventory bug hunting
-│   ├── practice/               # Testing practice exercises
-│   └── tugas/                  # Test case tugas
-│
-├── cli.js                      # Interactive cashier application
-├── package.json                # Project dependencies and scripts
-├── package-lock.json
-├── vitest.config.js            # Vitest configuration
+│   ├── practice/
+│   ├── tugas/
+│   │   ├── cart.test.js
+│   │   ├── checkout.integration.test.js
+│   │   ├── errors.test.js
+│   │   ├── inventory.test.js
+│   │   ├── payment.test.js
+│   │   ├── pricing.test.js
+│   │   ├── products.test.js
+│   │   ├── receipt.test.js
+│   │   └── terminal.test.js
+│   ├── cart.demo.test.js
+│   ├── fixtures.js
+│   ├── inventory.bughunt.test.js
+│   ├── payment.edge.test.js
+│   ├── pricing.param.test.js
+│   ├── receipt.demo.test.js
+│   └── terminal.mock.demo.test.js
 ├── .gitignore
-└── README.md
+├── cli.js
+├── package-lock.json
+├── package.json
+├── README.md
+└── vitest.config.js
 ```
 
-## Test Cases
+## Technologies Used
 
-Seluruh file **test case untuk tugas** disimpan di folder:
-
-```text
-test/tugas/
-```
-
-Folder tersebut digunakan untuk menyimpan kumpulan test case yang berkaitan dengan tugas mata kuliah Pengujian Perangkat Lunak.
-
-## Technologies
-
-- JavaScript
-- Node.js
-- Vitest
-- npm
+- **JavaScript** — Main programming language.
+- **Node.js** — JavaScript runtime environment.
+- **Vitest** — Testing framework.
+- **npm** — Package manager.
 
 ## Installation
 
-Clone repository:
+Make sure Node.js and npm are installed on your computer.
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/vvahyunugraha/systemtesting-wahyunugraha.git
 ```
 
-Masuk ke direktori project:
+Navigate to the project directory:
 
 ```bash
-cd systemtesting-wahyunugraha
+cd systemtestingproject
 ```
 
-Install dependencies:
+Install the dependencies:
 
 ```bash
 npm install
 ```
 
-## Running Tests
-
-Menjalankan seluruh pengujian:
-
-```bash
-npm test
-```
-
-Menjalankan latihan testing:
-
-```bash
-npm run practice
-```
-
 ## Running the Application
 
-Untuk menjalankan aplikasi kasir melalui terminal:
+To run the cashier application through the command line:
 
 ```bash
 npm run cli
 ```
 
-Beberapa contoh perintah yang dapat digunakan:
+## Running Tests
 
-```text
-menu
-scan 3457 2
-id 1100
-coupon WELCOME10
-show
-pay cash 25.00
-pay card
-refund AUTH1 7.00
+To run the test suite:
+
+```bash
+npm test
 ```
 
-Ketik `help` di dalam aplikasi untuk melihat daftar perintah yang tersedia.
+To run the practice tests, if the corresponding script is configured in `package.json`:
 
-## Learning Objectives
+```bash
+npm run practice
+```
 
-Melalui project ini, pengguna diharapkan dapat memahami penerapan berbagai teknik pengujian perangkat lunak, mengidentifikasi kesalahan pada program, menguji kondisi batas, serta menggunakan mocking dan spying untuk menguji fungsi yang bergantung pada layanan eksternal.
+## Test Cases
 
-## Course Information
+The test cases developed for the assignment are stored in the **`test/tugas/`** directory.
 
-**Course:** Pengujian Perangkat Lunak  
-**Project:** NODE-MART Kiosk  
-**Testing Framework:** Vitest  
-**Repository:** [systemtesting-wahyunugraha](https://github.com/vvahyunugraha/systemtesting-wahyunugraha)
+| File | Testing Focus |
+|---|---|
+| `cart.test.js` | Shopping cart functionality |
+| `checkout.integration.test.js` | Checkout integration |
+| `errors.test.js` | Error handling |
+| `inventory.test.js` | Inventory management |
+| `payment.test.js` | Payment processing |
+| `pricing.test.js` | Product pricing and calculations |
+| `products.test.js` | Product management |
+| `receipt.test.js` | Receipt generation |
+| `terminal.test.js` | Terminal functionality |
+
+The `test/` directory also contains demonstration tests, fixtures, edge case tests, parameterized tests, mock tests, and a bug-hunting exercise.
+
+## Project Objectives
+
+This project aims to:
+
+1. Understand the fundamentals of software testing using JavaScript.
+2. Implement unit testing for individual application modules.
+3. Perform integration testing between related modules.
+4. Test boundary conditions and edge cases.
+5. Use parameterized tests to validate multiple input scenarios.
+6. Apply mocks and fixtures during testing.
+7. Identify and handle errors in application functionality.
+
+## Author
+
+**Wahyu Nugraha**
+
+Software Engineering Student
