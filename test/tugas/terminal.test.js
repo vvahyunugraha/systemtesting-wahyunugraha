@@ -208,31 +208,35 @@ describe("FlakyCardTerminal deterministic branches via Math.random spy", () => {
 
     vi.spyOn(Math, "random").mockReturnValueOnce(0.01);
     const p1 = device.charge(500);
+    const rejection1 = expect(p1).rejects.toThrow("TIMEOUT");
     await vi.runAllTimersAsync();
-    await expect(p1).rejects.toThrow("TIMEOUT");
+    await rejection1;
 
     vi.spyOn(Math, "random").mockReturnValueOnce(0.07);
     const p2 = device.charge(500);
+    const rejection2 = expect(p2).rejects.toThrow("NETWORK_DOWN");
     await vi.runAllTimersAsync();
-    await expect(p2).rejects.toThrow("NETWORK_DOWN");
+    await rejection2;
 
     vi.spyOn(Math, "random").mockReturnValueOnce(0.15);
     const p3 = device.charge(500);
-    await vi.runAllTimersAsync();
-    await expect(p3).resolves.toEqual({
+    const resolution3 = expect(p3).resolves.toEqual({
       status: "declined",
       reason: "INSUFFICIENT_FUNDS",
     });
+    await vi.runAllTimersAsync();
+    await resolution3;
 
     vi.spyOn(Math, "random")
       .mockReturnValueOnce(0.5)
       .mockReturnValueOnce(0.123456);
     const p4 = device.charge(500);
-    await vi.runAllTimersAsync();
-    await expect(p4).resolves.toEqual({
+    const resolution4 = expect(p4).resolves.toEqual({
       status: "approved",
       authCode: "AUTH123456",
     });
+    await vi.runAllTimersAsync();
+    await resolution4;
   });
 
   it("covers TIMEOUT and approved refund", async () => {
@@ -241,17 +245,19 @@ describe("FlakyCardTerminal deterministic branches via Math.random spy", () => {
 
     vi.spyOn(Math, "random").mockReturnValueOnce(0.05);
     const p1 = device.refund("AUTH1", 500);
+    const rejection1 = expect(p1).rejects.toThrow("TIMEOUT");
     await vi.runAllTimersAsync();
-    await expect(p1).rejects.toThrow("TIMEOUT");
+    await rejection1;
 
     vi.spyOn(Math, "random")
       .mockReturnValueOnce(0.5)
       .mockReturnValueOnce(0.654321);
     const p2 = device.refund("AUTH1", 500);
-    await vi.runAllTimersAsync();
-    await expect(p2).resolves.toEqual({
+    const resolution2 = expect(p2).resolves.toEqual({
       status: "approved",
       authCode: "REF654321",
     });
+    await vi.runAllTimersAsync();
+    await resolution2;
   });
 });
